@@ -1,3 +1,866 @@
-#Lista
+num1 = float(input("Digite o primeiro número: "))
+num2 = float(input("Digite o segundo número: "))
 
-Ola
+# Comparando os números
+if num1 > num2:
+    print(f"O maior número é: {num1}")
+elif num2 > num1:
+    print(f"O maior número é: {num2}")
+else:
+    print("Os dois números são iguais.")
+
+
+num1 = float(input("Digite o primeiro número: "))
+... num2 = float(input("Digite o segundo número: "))
+..
+... if num1 > num2:
+...     print(f"O maior número é: {num1}")
+... elif num2 > num1:
+...     print(f"O maior número é: {num2}")
+... else:
+...     print("Os dois números são iguais."
+
+# O .upper() garante que, mesmo que o usuário digite 'f', seja lido como 'F'
+letra = input("Digite F ou M: ").strip().upper()
+
+if letra == "F":
+    print("F - Feminino")
+elif letra == "M":
+    print("M - Masculino")
+else:
+    print("Sexo Inválido.")
+
+letra = input("Digite uma letra: ").strip().lower()
+
+
+if letra.isalpha() and len(letra) == 1:
+    if letra in "aeiou":
+        print("A letra é uma Vogal.")
+    else:
+        print("A letra é uma Consoante.")
+else:
+
+nota1 = float(input("Digite a primeira nota: "))
+nota2 = float(input("Digite a segunda nota: "))
+media = (nota1 + nota2) / 2
+
+if media == 10:
+    print(f"Média: {media} - Aprovado com Distinção")
+elif media >= 7:
+    print(f"Média: {media} - Aprovado")
+else:
+    print(f"Média: {media} - Reprovado")
+    print("Entrada inválida. Por favor, digite apenas uma letra.")
+
+
+
+
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+n3 = float(input("Digite o terceiro número: "))
+
+# Python tem uma função nativa maravilhosa chamada max() para achar o maior
+maior = max(n1, n2, n3)
+print(f"O maior número é: {maior}")
+
+
+
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+n3 = float(input("Digite o terceiro número: "))
+
+# Assim como max(), temos min() para o menor
+maior = max(n1, n2, n3)
+menor = min(n1, n2, n3)
+
+print(f"O maior número é {maior} e o menor é {menor}.")
+
+
+
+
+preco1 = float(input("Preço do produto 1: R$ "))
+preco2 = float(input("Preço do produto 2: R$ "))
+preco3 = float(input("Preço do produto 3: R$ "))
+
+menor_preco = min(preco1, preco2, preco3)
+
+if menor_preco == preco1:
+    print("Você deve comprar o Produto 1.")
+elif menor_preco == preco2:
+    print("Você deve comprar o Produto 2.")
+else:
+    print("Você deve comprar o Produto 3.")
+
+
+
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+n3 = float(input("Digite o terceiro número: "))
+
+# A melhor forma de ordenar em Python é usando Listas []
+numeros = [n1, n2, n3]
+
+# Ordena a lista do maior para o menor (reverse=True)
+numeros.sort(reverse=True)
+
+print(f"Os números em ordem decrescente são: {numeros[0]}, {numeros[1]}, {numeros[2]}")
+
+
+
+turno = input("Em qual turno você estuda? (M-Matutino / V-Vespertino / N-Noturno): ").strip().upper()
+
+if turno == "M":
+    print("Bom Dia!")
+elif turno == "V":
+    print("Boa Tarde!")
+elif turno == "N":
+    print("Boa Noite!")
+else:
+    print("Valor Inválido!")
+
+
+salario_atual = float(input("Digite o salário atual do colaborador: R$ "))
+
+# Definindo o percentual de acordo com as faixas salariais
+if salario_atual <= 280:
+    percentual = 20
+elif salario_atual <= 700:
+    percentual = 15
+elif salario_atual <= 1500:
+    percentual = 10
+else:
+    percentual = 5
+
+# Realizando os cálculos matemáticos
+valor_aumento = salario_atual * (percentual / 100)
+novo_salario = salario_atual + valor_aumento
+
+# Imprimindo o resultado formatado (o :.2f ajuda a manter duas casas decimais, como dinheiro)
+print("\n--- RESUMO DO REAJUSTE ---")
+print(f"Salário antes do reajuste: R$ {salario_atual:.2f}")
+print(f"Percentual de aumento aplicado: {percentual}%")
+print(f"Valor do aumento: R$ {valor_aumento:.2f}")
+print(f"Novo salário: R$ {novo_salario:.2f}")
+
+
+
+
+valor_hora = float(input("Digite o valor da sua hora de trabalho: R$ "))
+horas_trabalhadas = float(input("Digite a quantidade de horas trabalhadas no mês: "))
+
+# 1. Cálculo do Salário Bruto
+salario_bruto = valor_hora * horas_trabalhadas
+
+# 2. Descobrindo a alíquota (porcentagem) do Imposto de Renda
+if salario_bruto <= 900:
+    perc_ir = 0
+elif salario_bruto <= 1500:
+    perc_ir = 5
+elif salario_bruto <= 2500:
+    perc_ir = 10
+else:
+    perc_ir = 20
+
+# 3. Calculando os valores dos descontos e FGTS
+valor_ir = salario_bruto * (perc_ir / 100)
+valor_inss = salario_bruto * 0.10      # 10% conforme o exemplo
+valor_sindicato = salario_bruto * 0.03 # 3% conforme o enunciado
+fgts = salario_bruto * 0.11            # 11% da empresa (não desconta)
+
+# 4. Fechando a conta do Salário Líquido
+total_descontos = valor_ir + valor_inss + valor_sindicato
+salario_liquido = salario_bruto - total_descontos
+
+# 5. Imprimindo o Contracheque
+print("\n--- FOLHA DE PAGAMENTO ---")
+print(f"Salário Bruto: ({valor_hora} * {horas_trabalhadas}) : R$ {salario_bruto:.2f}")
+print(f"(-) IR ({perc_ir}%)                     : R$ {valor_ir:.2f}")
+print(f"(-) INSS (10%)                  : R$ {valor_inss:.2f}")
+print(f"(-) Sindicato (3%)              : R$ {valor_sindicato:.2f}")
+print(f"FGTS (11%)                      : R$ {fgts:.2f}")
+print(f"Total de descontos              : R$ {total_descontos:.2f}")
+print(f"Salário Liquido                 : R$ {salario_liquido:.2f}")
+
+
+
+
+l1 = float(input("Lado 1: "))
+l2 = float(input("Lado 2: "))
+l3 = float(input("Lado 3: "))
+
+if (l1 + l2 > l3) and (l1 + l3 > l2) and (l2 + l3 > l1):
+    if l1 == l2 == l3:
+        print("Formam um Triângulo Equilátero.")
+    elif l1 == l2 or l1 == l3 or l2 == l3:
+        print("Formam um Triângulo Isósceles.")
+    else:
+        print("Formam um Triângulo Escaleno.")
+else:
+    print("Os valores informados NÃO formam um triângulo.")
+
+
+import math
+
+a = float(input("Digite o valor de A: "))
+
+if a == 0:
+    print("Se A é zero, a equação não é do segundo grau. Fim do programa.")
+else:
+    b = float(input("Digite o valor de B: "))
+    c = float(input("Digite o valor de C: "))
+    
+    delta = b**2 - (4 * a * c)
+    
+    if delta < 0:
+        print("Delta negativo. A equação não possui raízes reais.")
+    elif delta == 0:
+        raiz = -b / (2 * a)
+        print(f"Delta igual a zero. A raiz da equação é: {raiz}")
+    else:
+        raiz1 = (-b + math.sqrt(delta)) / (2 * a)
+        raiz2 = (-b - math.sqrt(delta)) / (2 * a)
+        print(f"Delta positivo. As raízes são: {raiz1} e {raiz2}")
+
+
+ano = int(input("Digite o ano (ex: 2024): "))
+
+# Regra: Divisível por 4. Não pode ser por 100, exceto se for por 400.
+if (ano % 4 == 0 and ano % 100 != 0) or (ano % 400 == 0):
+    print(f"{ano} é um ano Bissexto.")
+else:
+    print(f"{ano} NÃO é um ano Bissexto.")
+
+
+from datetime import datetime
+
+data_str = input("Digite uma data no formato dd/mm/aaaa: ")
+
+try:
+    # Tenta converter o texto para um objeto de data válido
+    data_valida = datetime.strptime(data_str, "%d/%m/%Y")
+    print("A data é VÁLIDA!")
+except ValueError:
+    # Se der erro na conversão, a data não existe
+    print("A data é INVÁLIDA!")
+
+
+
+numero = int(input("Digite um número inteiro menor que 1000: "))
+
+if 0 < numero < 1000:
+    c = numero // 100
+    d = (numero % 100) // 10
+    u = numero % 10
+    
+    partes = []
+    if c > 0: partes.append(f"{c} centena{'s' if c > 1 else ''}")
+    if d > 0: partes.append(f"{d} dezena{'s' if d > 1 else ''}")
+    if u > 0: partes.append(f"{u} unidade{'s' if u > 1 else ''}")
+    
+    # Formatando a saída conforme a quantidade de itens na lista
+    if len(partes) == 3:
+        print(f"{numero} = {partes[0]}, {partes[1]} e {partes[2]}")
+    elif len(partes) == 2:
+        print(f"{numero} = {partes[0]} e {partes[1]}")
+    else:
+        print(f"{numero} = {partes[0]}")
+else:
+    print("Número fora do intervalo permitido.")
+
+
+
+n1 = float(input("Nota 1: "))
+n2 = float(input("Nota 2: "))
+n3 = float(input("Nota 3: "))
+media = (n1 + n2 + n3) / 3
+
+if media == 10:
+    print(f"Média: {media:.1f} - Aprovado com Distinção")
+elif media >= 7:
+    print(f"Média: {media:.1f} - Aprovado")
+else:
+    print(f"Média: {media:.1f} - Reprovado")
+
+
+
+valor = int(input("Valor do saque (mínimo 10, máximo 600): R$ "))
+
+if 10 <= valor <= 600:
+    # Iteramos pelas notas disponíveis
+    for nota in [100, 50, 10, 5, 1]:
+        qtd_notas = valor // nota
+        if qtd_notas > 0:
+            print(f"{qtd_notas} nota(s) de R$ {nota}")
+        # Atualiza o valor com o que sobrou para as próximas notas
+        valor %= nota
+else:
+    print("Valor não permitido para saque.")
+
+
+
+
+
+numero = int(input("Digite um número inteiro: "))
+if numero % 2 == 0:
+    print("O número é PAR.")
+else:
+    print("O número é ÍMPAR.")
+
+
+
+
+n1 = float(input("Número 1: "))
+n2 = float(input("Número 2: "))
+op = input("Operação (+, -, *, /): ").strip()
+
+# Calculando
+if op == '+': res = n1 + n2
+elif op == '-': res = n1 - n2
+elif op == '*': res = n1 * n2
+elif op == '/': res = n1 / n2
+else: 
+    print("Operação inválida.")
+    exit()
+
+print(f"\nResultado: {res}")
+
+# Analisando o resultado
+print("Classificação do resultado:")
+print("- Par" if res % 2 == 0 else "- Ímpar")
+print("- Positivo" if res > 0 else ("- Neutro (Zero)" if res == 0 else "- Negativo"))
+print("- Inteiro" if res == round(res) else "- Decimal")
+
+
+
+
+print("Responda com 'S' para sim ou 'N' para não:")
+respostas = 0
+
+if input("1. Telefonou para a vítima? ").strip().upper() == 'S': respostas += 1
+if input("2. Esteve no local do crime? ").strip().upper() == 'S': respostas += 1
+if input("3. Mora perto da vítima? ").strip().upper() == 'S': respostas += 1
+if input("4. Devia para a vítima? ").strip().upper() == 'S': respostas += 1
+if input("5. Já trabalhou com a vítima? ").strip().upper() == 'S': respostas += 1
+
+if respostas == 5:
+    print("Classificação: ASSASSINO")
+elif 3 <= respostas <= 4:
+    print("Classificação: CÚMPLICE")
+elif respostas == 2:
+    print("Classificação: SUSPEITA")
+else:
+    print("Classificação: INOCENTE")
+
+
+litros = float(input("Quantos litros vendidos? "))
+tipo = input("Tipo de combustível (A-Álcool / G-Gasolina): ").strip().upper()
+
+preco_a = 1.90
+preco_g = 2.50
+
+if tipo == 'A':
+    desconto = 0.03 if litros <= 20 else 0.05
+    total = (litros * preco_a) * (1 - desconto)
+    print(f"Valor a pagar: R$ {total:.2f}")
+elif tipo == 'G':
+    desconto = 0.04 if litros <= 20 else 0.06
+    total = (litros * preco_g) * (1 - desconto)
+    print(f"Valor a pagar: R$ {total:.2f}")
+else:
+    print("Tipo de combustível inválido.")
+
+
+
+kg_morango = float(input("Kg de Morangos: "))
+kg_maca = float(input("Kg de Maçãs: "))
+
+# Calculando morangos
+preco_morango = 2.50 if kg_morango <= 5 else 2.20
+total_morango = kg_morango * preco_morango
+
+# Calculando maçãs
+preco_maca = 1.80 if kg_maca <= 5 else 1.50
+total_maca = kg_maca * preco_maca
+
+total_kg = kg_morango + kg_maca
+valor_total = total_morango + total_maca
+
+# Aplicando desconto de 10% se atingir a meta
+if total_kg > 8 or valor_total > 25.00:
+    valor_total *= 0.90
+
+print(f"Valor total a pagar: R$ {valor_total:.2f}")
+
+
+
+print("Carnes: 1-File Duplo | 2-Alcatra | 3-Picanha")
+tipo_carne = input("Escolha o tipo de carne (1, 2 ou 3): ").strip()
+kg_carne = float(input("Quantidade em Kg: "))
+cartao = input("Pagamento com Cartão Tabajara? (S/N): ").strip().upper()
+
+nome_carne = ""
+preco_kg = 0.0
+
+if tipo_carne == '1':
+    nome_carne = "File Duplo"
+    preco_kg = 4.90 if kg_carne <= 5 else 5.80
+elif tipo_carne == '2':
+    nome_carne = "Alcatra"
+    preco_kg = 5.90 if kg_carne <= 5 else 6.80
+elif tipo_carne == '3':
+    nome_carne = "Picanha"
+    preco_kg = 6.90 if kg_carne <= 5 else 7.80
+else:
+    print("Opção inválida.")
+    exit()
+
+preco_total = kg_carne * preco_kg
+desconto = 0.0
+
+if cartao == 'S':
+    desconto = preco_total * 0.05
+
+valor_pagar = preco_total - desconto
+
+print("\n--- CUPOM FISCAL ---")
+print(f"Tipo de carne: {nome_carne}")
+print(f"Quantidade: {kg_carne:.2f} Kg")
+print(f"Preço total: R$ {preco_total:.2f}")
+print(f"Tipo de pagamento: {'Cartão Tabajara' if cartao == 'S' else 'Outros'}")
+print(f"Valor do desconto: R$ {desconto:.2f}")
+print(f"Valor a pagar: R$ {valor_pagar:.2f}")
+
+
+
+import math
+
+# ==========================================
+# EXERCÍCIO 01
+# ==========================================
+print("--- Exercício 01 ---")
+print("Alô mundo")
+
+# ==========================================
+# EXERCÍCIO 02
+# ==========================================
+print("\n--- Exercício 02 ---")
+numero = input("Digite um número: ")
+print(f"O número informado foi {numero}")
+
+# ==========================================
+# EXERCÍCIO 03
+# ==========================================
+print("\n--- Exercício 03 ---")
+n1 = float(input("Digite o primeiro número: "))
+n2 = float(input("Digite o segundo número: "))
+print(f"A soma é: {n1 + n2}")
+
+# ==========================================
+# EXERCÍCIO 04
+# ==========================================
+print("\n--- Exercício 04 ---")
+nota1 = float(input("Nota 1: "))
+nota2 = float(input("Nota 2: "))
+nota3 = float(input("Nota 3: "))
+nota4 = float(input("Nota 4: "))
+media = (nota1 + nota2 + nota3 + nota4) / 4
+print(f"A média bimestral é: {media}")
+
+# ==========================================
+# EXERCÍCIO 05
+# ==========================================
+print("\n--- Exercício 05 ---")
+metros = float(input("Digite o valor em metros: "))
+centimetros = metros * 100
+print(f"{metros} metros equivalem a {centimetros} centímetros.")
+
+# ==========================================
+# EXERCÍCIO 06
+# ==========================================
+print("\n--- Exercício 06 ---")
+raio = float(input("Digite o raio do círculo: "))
+area_circulo = math.pi * (raio ** 2)
+print(f"A área do círculo é: {area_circulo:.2f}")
+
+# ==========================================
+# EXERCÍCIO 07
+# ==========================================
+print("\n--- Exercício 07 ---")
+lado = float(input("Digite o tamanho do lado do quadrado: "))
+area_quadrado = lado ** 2
+dobro = area_quadrado * 2
+print(f"A área é {area_quadrado} e o dobro da área é {dobro}.")
+
+# ==========================================
+# EXERCÍCIO 08
+# ==========================================
+print("\n--- Exercício 08 ---")
+valor_hora = float(input("Quanto você ganha por hora? R$ "))
+horas_trabalhadas = float(input("Quantas horas você trabalhou no mês? "))
+salario = valor_hora * horas_trabalhadas
+print(f"O seu salário total neste mês é: R$ {salario:.2f}")
+
+# ==========================================
+# EXERCÍCIO 09
+# ==========================================
+print("\n--- Exercício 09 ---")
+fahrenheit = float(input("Digite a temperatura em Fahrenheit: "))
+celsius_convertido = 5 * ((fahrenheit - 32) / 9)
+print(f"A temperatura em Celsius é: {celsius_convertido:.2f}°C")
+
+# ==========================================
+# EXERCÍCIO 10
+# ==========================================
+print("\n--- Exercício 10 ---")
+celsius = float(input("Digite a temperatura em Celsius: "))
+fahrenheit_convertido = (celsius * 9/5) + 32
+print(f"A temperatura em Fahrenheit é: {fahrenheit_convertido:.2f}°F")
+
+# ==========================================
+# EXERCÍCIO 11
+# ==========================================
+print("\n--- Exercício 11 ---")
+int1 = int(input("Digite o primeiro número inteiro: "))
+int2 = int(input("Digite o segundo número inteiro: "))
+real3 = float(input("Digite um número real: "))
+
+calc_a = (int1 * 2) * (int2 / 2)
+calc_b = (int1 * 3) + real3
+calc_c = real3 ** 3
+
+print(f"A) O produto do dobro do primeiro com metade do segundo: {calc_a}")
+print(f"B) A soma do triplo do primeiro com o terceiro: {calc_b}")
+print(f"C) O terceiro elevado ao cubo: {calc_c:.2f}")
+
+# ==========================================
+# EXERCÍCIO 12
+# ==========================================
+print("\n--- Exercício 12 ---")
+gb = float(input("Digite o valor em Gigabytes (GB): "))
+mb = gb * 1024
+print(f"{gb} GB é igual a {mb} MB.")
+
+# ==========================================
+# EXERCÍCIO 13
+# ==========================================
+print("\n--- Exercício 13 ---")
+gb2 = float(input("Digite o valor em Gigabytes (GB) novamente: "))
+mb2 = gb2 * 1024
+kb2 = mb2 * 1024
+print(f"{gb2} GB equivale a {mb2} MB e a {kb2} KB.")
+
+# ==========================================
+# EXERCÍCIO 14
+# ==========================================
+print("\n--- Exercício 14 ---")
+peso = float(input("Digite o peso dos peixes pescados (kg): "))
+limite = 50.0
+
+if peso > limite:
+    excesso = peso - limite
+    multa = excesso * 4.00
+    print(f"Você excedeu o limite em {excesso:.2f} kg.")
+    print(f"Valor da multa a pagar: R$ {multa:.2f}")
+else:
+    print("Você não excedeu o limite. Não há multa a pagar.")
+
+# ==========================================
+# EXERCÍCIO 15
+# ==========================================
+print("\n--- Exercício 15 ---")
+vh = float(input("Quanto você ganha por hora? R$ "))
+ht = float(input("Quantas horas você trabalhou no mês? "))
+
+salario_bruto = vh * ht
+ir = salario_bruto * 0.11
+inss = salario_bruto * 0.08
+sindicato = salario_bruto * 0.05
+total_descontos = ir + inss + sindicato
+salario_liquido = salario_bruto - total_descontos
+
+print(f"+ Salário Bruto : R$ {salario_bruto:.2f}")
+print(f"- IR (11%) : R$ {ir:.2f}")
+print(f"- INSS (8%) : R$ {inss:.2f}")
+print(f"- Sindicato (5%) : R$ {sindicato:.2f}")
+print(f"= Salário Liquido : R$ {salario_liquido:.2f}")
+
+# ==========================================
+# EXERCÍCIO 16
+# ==========================================
+print("\n--- Exercício 16 ---")
+area = float(input("Digite o tamanho da área a ser pintada (m²): "))
+litros_tinta = area / 3
+latas_tinta = math.ceil(litros_tinta / 18)
+preco_total = latas_tinta * 80.00
+
+print(f"Você precisará comprar {latas_tinta} lata(s) de 18L.")
+print(f"O preço total será: R$ {preco_total:.2f}")
+
+# ==========================================
+# EXERCÍCIO 17
+# ==========================================
+print("\n--- Exercício 17 ---")
+area_avancada = float(input("Digite o tamanho da área a ser pintada (m²): "))
+# Área com 10% de folga
+area_com_folga = area_avancada * 1.10
+litros_necessarios = area_com_folga / 6
+
+# Opção 1: Comprar apenas latas de 18L
+latas_apenas = math.ceil(litros_necessarios / 18)
+preco_latas_apenas = latas_apenas * 80.00
+
+# Opção 2: Comprar apenas galões de 3.6L
+galoes_apenas = math.ceil(litros_necessarios / 3.6)
+preco_galoes_apenas = galoes_apenas * 25.00
+
+# Opção 3: Misturar latas e galões para o menor preço
+latas_mistura = math.floor(litros_necessarios / 18)
+litros_restantes = litros_necessarios % 18
+galoes_mistura = math.ceil(litros_restantes / 3.6)
+
+# Se o preço dos galões necessários for maior que uma lata inteira de 18L, vale mais a pena comprar outra lata
+if (galoes_mistura * 25) > 80:
+    latas_mistura += 1
+    galoes_mistura = 0
+
+preco_mistura = (latas_mistura * 80.00) + (galoes_mistura * 25.00)
+
+print("\n--- OPÇÕES DE COMPRA ---")
+print(f"1) Apenas Latas de 18L: {latas_apenas} latas - R$ {preco_latas_apenas:.2f}")
+print(f"2) Apenas Galões de 3.6L: {galoes_apenas} galões - R$ {preco_galoes_apenas:.2f}")
+print(f"3) Mistura (Melhor preço): {latas_mistura} latas e {galoes_mistura} galões - R$ {preco_mistura:.2f}")
+
+# ==========================================
+# EXERCÍCIO 18
+# ==========================================
+print("\n--- Exercício 18 ---")
+tamanho_arquivo_mb = float(input("Qual o tamanho do arquivo em MB? "))
+velocidade_mbps = float(input("Qual a velocidade do seu link de Internet em Mbps? "))
+
+# 1 Byte = 8 bits, por isso dividimos a velocidade por 8
+taxa_transferencia = velocidade_mbps / 8
+tempo_segundos = tamanho_arquivo_mb / taxa_transferencia
+tempo_minutos = tempo_segundos / 60
+
+print(f"O tempo aproximado de download é de {tempo_minutos:.2f} minutos.")
+
+
+
+import random
+
+# ==========================================
+# EXERCÍCIO 01: Tamanho de strings
+# ==========================================
+print("--- Exercício 01 ---")
+str1 = input("Digite a primeira string: ")
+str2 = input("Digite a segunda string: ")
+
+print(f"String 1: '{str1}' (Tamanho: {len(str1)} caracteres)")
+print(f"String 2: '{str2}' (Tamanho: {len(str2)} caracteres)")
+
+if len(str1) == len(str2):
+    print("As duas strings têm o mesmo tamanho.")
+else:
+    print("As duas strings têm tamanhos diferentes.")
+
+if str1 == str2:
+    print("As duas strings possuem o mesmo conteúdo.")
+else:
+    print("As duas strings possuem conteúdos diferentes.")
+
+# ==========================================
+# EXERCÍCIO 02: Nome ao contrário em maiúsculas
+# ==========================================
+print("\n--- Exercício 02 ---")
+nome = input("Digite o seu nome: ").upper()
+# O [::-1] é um truque do Python para inverter listas e strings
+print(f"Nome invertido: {nome[::-1]}")
+
+# ==========================================
+# EXERCÍCIO 03: Nome na vertical
+# ==========================================
+print("\n--- Exercício 03 ---")
+nome = input("Digite o seu nome: ")
+for letra in nome:
+    print(letra)
+
+# ==========================================
+# EXERCÍCIO 04: Nome em escada
+# ==========================================
+print("\n--- Exercício 04 ---")
+nome = input("Digite o seu nome: ").upper()
+for i in range(1, len(nome) + 1):
+    print(nome[:i])
+
+# ==========================================
+# EXERCÍCIO 05: Escada invertida
+# ==========================================
+print("\n--- Exercício 05 ---")
+nome = input("Digite o seu nome: ").upper()
+for i in range(len(nome), 0, -1):
+    print(nome[:i])
+
+# ==========================================
+# EXERCÍCIO 06: Data por extenso
+# ==========================================
+print("\n--- Exercício 06 ---")
+data = input("Digite uma data (dd/mm/aaaa): ")
+meses = ["", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", 
+         "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+
+# O split('/') divide o texto onde tem barra e guarda nas variáveis
+dia, mes, ano = data.split('/')
+print(f"Você nasceu em: {dia} de {meses[int(mes)]} de {ano}")
+
+# ==========================================
+# EXERCÍCIO 07: Contar espaços e vogais
+# ==========================================
+print("\n--- Exercício 07 ---")
+frase = input("Digite uma frase: ").lower()
+espacos = frase.count(" ")
+# Somamos a contagem de cada vogal na frase
+vogais = sum(frase.count(v) for v in "aeiou")
+
+print(f"Espaços em branco: {espacos}")
+print(f"Quantidade de vogais: {vogais}")
+
+# ==========================================
+# EXERCÍCIO 08: Palíndromo
+# ==========================================
+print("\n--- Exercício 08 ---")
+texto = input("Digite uma palavra ou frase: ").lower()
+# Tirando os espaços para testar frases como "A cara rajada da jaraca"
+texto_limpo = texto.replace(" ", "")
+
+if texto_limpo == texto_limpo[::-1]:
+    print("É um palíndromo!")
+else:
+    print("Não é um palíndromo.")
+
+# ==========================================
+# EXERCÍCIO 09: Verificação de CPF
+# ==========================================
+print("\n--- Exercício 09 ---")
+cpf = input("Digite um CPF (xxx.xxx.xxx-xx): ")
+# Extrai apenas os números do texto digitado
+numeros = [int(digito) for digito in cpf if digito.isdigit()]
+
+if len(numeros) == 11:
+    # Cálculo do primeiro dígito verificador
+    soma1 = sum(n * peso for n, peso in zip(numeros[:9], range(10, 1, -1)))
+    digito1 = (soma1 * 10 % 11) % 10
+    
+    # Cálculo do segundo dígito verificador
+    soma2 = sum(n * peso for n, peso in zip(numeros[:10], range(11, 1, -1)))
+    digito2 = (soma2 * 10 % 11) % 10
+    
+    if digito1 == numeros[9] and digito2 == numeros[10]:
+        print("CPF Válido!")
+    else:
+        print("CPF Inválido! (Dígitos não batem)")
+else:
+    print("Formato inválido. O CPF deve ter 11 números.")
+
+# ==========================================
+# EXERCÍCIO 10: Número por extenso
+# ==========================================
+print("\n--- Exercício 10 ---")
+unidades = ["Zero", "Um", "Dois", "Três", "Quatro", "Cinco", "Seis", "Sete", "Oito", "Nove", 
+            "Dez", "Onze", "Doze", "Treze", "Catorze", "Quinze", "Dezesseis", "Dezessete", "Dezoito", "Dezenove"]
+dezenas = ["", "", "Vinte", "Trinta", "Quarenta", "Cinquenta", "Sessenta", "Setenta", "Oitenta", "Noventa"]
+
+numero = int(input("Digite um número entre 0 e 99: "))
+
+if 0 <= numero < 20:
+    print(unidades[numero])
+elif 20 <= numero <= 99:
+    # divmod retorna a divisão inteira (dezena) e o resto (unidade)
+    d, u = divmod(numero, 10)
+    if u == 0:
+        print(f"{dezenas[d]}")
+    else:
+        print(f"{dezenas[d]} e {unidades[u].lower()}")
+else:
+    print("Número fora do intervalo.")
+
+# ==========================================
+# EXERCÍCIO 11: Jogo da Forca
+# ==========================================
+print("\n--- Exercício 11 ---")
+palavra_secreta = "DESENVOLVEDOR"
+erros = 0
+letras_acertadas = []
+
+print("Jogo da Forca! Você pode errar 6 vezes.")
+while erros < 6:
+    # Monta a palavra escondendo o que não foi descoberto
+    palavra_escondida = "".join([l if l in letras_acertadas else "_" for l in palavra_secreta])
+    print(f"\nPalavra: {palavra_escondida}")
+    
+    if palavra_escondida == palavra_secreta:
+        print("Parabéns, você ganhou!")
+        break
+        
+    chute = input("Digite uma letra: ").upper()
+    
+    if chute in palavra_secreta:
+        letras_acertadas.append(chute)
+        print("Letra correta!")
+    else:
+        erros += 1
+        print(f"Você errou! Tentativas restantes: {6 - erros}")
+else:
+    print(f"\nVocê perdeu! A palavra era {palavra_secreta}")
+
+# ==========================================
+# EXERCÍCIO 12: Corrigir telefone
+# ==========================================
+print("\n--- Exercício 12 ---")
+telefone = input("Telefone: ").replace("-", "").strip()
+
+if len(telefone) == 7:
+    print("Telefone possui 7 dígitos. Vou acrescentar o digito três na frente.")
+    telefone = "3" + telefone
+elif len(telefone) == 8:
+    print("Telefone possui 8 dígitos. Tamanho correto.")
+else:
+    print("Tamanho de telefone não esperado.")
+
+# Formatando para xxx-xxxx (ou xxxx-xxxx dependendo do tamanho)
+if len(telefone) == 8:
+    print(f"Telefone formatado: {telefone[:4]}-{telefone[4:]}")
+
+# ==========================================
+# EXERCÍCIO 13: Palavra embaralhada
+# ==========================================
+print("\n--- Exercício 13 ---")
+banco_palavras = ["PYTHON", "LOGICA", "PROGRAMACAO", "ALGORITMO"]
+palavra_escolhida = random.choice(banco_palavras)
+
+# Embaralha as letras da palavra escolhida
+embaralhada = "".join(random.sample(palavra_escolhida, len(palavra_escolhida)))
+
+print(f"Adivinhe que palavra é esta: {embaralhada}")
+tentativa = input("Sua resposta: ").upper()
+
+if tentativa == palavra_escolhida:
+    print("Parabéns, você acertou!")
+else:
+    print(f"Que pena, você errou. A palavra era: {palavra_escolhida}")
+
+# ==========================================
+# EXERCÍCIO 14: Leet Speak
+# ==========================================
+print("\n--- Exercício 14 ---")
+texto = input("Digite um texto para converter em Leet Speak: ")
+# Dicionário de conversão
+leet = {'a': '4', 'A': '4', 'e': '3', 'E': '3', 'i': '1', 'I': '1', 
+        'o': '0', 'O': '0', 't': '7', 'T': '7', 's': '5', 'S': '5'}
+
+texto_leet = ""
+for letra in texto:
+    # Pega o valor convertido ou a própria letra se não tiver no dicionário
+    texto_leet += leet.get(letra, letra)
+
+print(f"Texto convertido: {texto_leet}")
+
